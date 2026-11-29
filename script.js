@@ -170,7 +170,7 @@ function update() {
   for (let j = bullets.length - 1; j >= 0; j--) {
     if (isColliding(bullets[j], boss)) {
       bullets.splice(j, 1);
-      boss.hp -= 10;
+      boss.hp -= 5;
       if (boss.hp <= 0) {
         score += 1000;
         bosskilled++

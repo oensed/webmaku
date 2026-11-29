@@ -174,7 +174,7 @@ function update() {
       if (boss.hp <= 0) {
         score += 1000;
         bosskilled++
-        domboss.textContent = 'boss: ' + bosskilled + '/5'
+        domboss.textContent = bosskilled > 5 ? 'boss: CLEAR' : `boss: ${bosskilled}/5`;
         boss.hp = boss.maxHp;
         domscore.textContent = 'score: ' + score + ' (boss*1000+graze*10)';
       }

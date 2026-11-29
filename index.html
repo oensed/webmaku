@@ -21,6 +21,13 @@
       background: #000;
     }
 
+    .info {
+      width: 300px;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+
     .main {
       display: flex;
       gap: 100px;
@@ -37,8 +44,17 @@
     <div class="canvas"><canvas id="game" width="768" height="896"></canvas></div>
     <div class="info">
       <h1>--Webmaku--</h1>
-      <p id="graze">Graze: 0</p>
-      <p id="score">score: 0 (boss*1000+graze*10)</p>
+      <hr>
+      <b>
+        <p id="graze">Graze: 0</p>
+        <p id="boss">Boss: 0/5</p>
+        <p id="score">score: 0 (boss*1000+graze*10)</p>
+      </b>
+      <hr>
+      <h3>Controls</h3>
+      <p>Z - Shoot</p>
+      <p>Shift - Focus</p>
+      <p>Arrows - Movement</p>
     </div>
   </div>
   <script src="script.js"></script>

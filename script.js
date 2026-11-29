@@ -55,6 +55,37 @@ function spawnBossBullet(x, y, angle, speed, size = 10, color = '#ff3366') {
   });
 }
 
+const bgCanvas = document.createElement('canvas');
+bgCanvas.width = canvas.width;
+bgCanvas.height = canvas.height;
+const bgCtx = bgCanvas.getContext('2d');
+
+bgCtx.fillStyle = '#090910';
+bgCtx.fillRect(0, 0, bgCanvas.width, bgCanvas.height);
+
+const gridSize = 64;
+bgCtx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+bgCtx.lineWidth = 1;
+
+for (let x = 0; x <= bgCanvas.width; x += gridSize) {
+  bgCtx.beginPath();
+  bgCtx.moveTo(x, 0);
+  bgCtx.lineTo(x, bgCanvas.height);
+  bgCtx.stroke();
+}
+for (let y = 1; y <= bgCanvas.height; y += gridSize) {
+  bgCtx.beginPath();
+  bgCtx.moveTo(0, y);
+  bgCtx.lineTo(bgCanvas.width, y);
+  bgCtx.stroke();
+}
+
+bgCtx.strokeStyle = 'rgba(255, 80, 120, 0.12)';
+bgCtx.beginPath();
+bgCtx.moveTo(bgCanvas.width / 2, 0);
+bgCtx.lineTo(bgCanvas.width / 2, bgCanvas.height);
+bgCtx.stroke();
+
 
 function update() {
   if (gameOver) {
@@ -65,17 +96,15 @@ function update() {
   }
 
   frame++
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  if (frame % 4 === 0) { //spiral
-    const arms = 4;
-    for (let i = 0; i < arms; i++) {
-      const angle = (frame * 0.04) + (i * (Math.PI * 2 / arms));
+  if (bosskilled >= 2 && frame % 4 === 0) { //spiral
+    for (let i = 0; i < bosskilled; i++) {
+      const angle = (frame * 0.04) + (i * (Math.PI * 2 / bosskilled));
       spawnBossBullet(bx, by, angle, 3.5, 10, '#ff00dd');
     }
   }
 
-  if (frame % 60 === 0) {  //aimed
+  if (bosskilled >= 1 && frame % 60 === 0) {  //aimed
     const px = player.x + player.w / 2;
     const py = player.y + player.h / 2;
     const aimAngle = Math.atan2(py - by, px - bx);
@@ -96,37 +125,13 @@ function update() {
   }
 
 
-  // bg
-  ctx.fillStyle = '#090910';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
+  ctx.drawImage(bgCanvas, 0, 0);
   //hp
   ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
   ctx.fillRect(20, 15, canvas.width - 40, 6);
   ctx.fillStyle = '#ff4466';
   ctx.fillRect(20, 15, (canvas.width - 40) * (boss.hp / boss.maxHp), 6);
 
-  //bgg
-  const gridSize = 64;
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
-  ctx.lineWidth = 1;
-  for (let x = 0; x <= canvas.width; x += gridSize) {
-    ctx.beginPath();
-    ctx.moveTo(x, 0);
-    ctx.lineTo(x, canvas.height);
-    ctx.stroke();
-  }
-  for (let y = 1; y <= canvas.height; y += gridSize) {
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(canvas.width, y);
-    ctx.stroke();
-  }
-  ctx.strokeStyle = 'rgba(255, 80, 120, 0.12)';
-  ctx.beginPath();
-  ctx.moveTo(canvas.width / 2, 0);
-  ctx.lineTo(canvas.width / 2, canvas.height);
-  ctx.stroke();
 
 
   // player keys
@@ -149,8 +154,6 @@ function update() {
     shootCooldown = 4;
   }
 
-
-
   // playerbullet
   ctx.fillStyle = 'rgb(107, 49, 49)';
   for (let i = bullets.length - 1; i >= 0; i--) {
@@ -167,7 +170,7 @@ function update() {
   for (let j = bullets.length - 1; j >= 0; j--) {
     if (isColliding(bullets[j], boss)) {
       bullets.splice(j, 1);
-      boss.hp -= 2;
+      boss.hp -= 10;
       if (boss.hp <= 0) {
         score += 1000;
         bosskilled++
@@ -178,7 +181,7 @@ function update() {
     }
   }
 
-  if (bosskilled == 5) {
+  if (bosskilled > 5) {
     ctx.fillStyle = 'white';
     ctx.font = '30px sans-serif';
     ctx.fillText('Congratulations!', canvas.width / 2.8, canvas.height / 2);
@@ -213,7 +216,8 @@ function update() {
 
     // del bullet
     if (b.x < -30 || b.x > canvas.width + 30 || b.y < -30 || b.y > canvas.height + 30) {
-      enemyBullets.splice(i, 1);
+      enemyBullets[i] = enemyBullets[enemyBullets.length - 1];
+      enemyBullets.pop();
     }
   }
 

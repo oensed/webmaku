@@ -4,7 +4,11 @@
   const domGraze = document.getElementById('graze');
   const domScore = document.getElementById('score');
   const domBoss = document.getElementById('boss');
-
+  ctx.imageSmoothingEnabled = false;
+  const playerImg = cfg.visuals.playerSprite ? new Image() : null;
+  if (playerImg) playerImg.src = cfg.visuals.playerSprite;
+  const bossImg = cfg.visuals.bossSprite ? new Image() : null;
+  if (bossImg) bossImg.src = cfg.visuals.bossSprite;
   const state = {
     bossKilled: 0,
     score: 0,
@@ -138,6 +142,7 @@
     const speed = player.isFocused ? cfg.player.focusSpeed : cfg.player.speed;
     const margin = player.halfSprite;
 
+
     if (keys['ArrowLeft'] && player.x - margin > 0) player.x -= speed;
     if (keys['ArrowRight'] && player.x + margin < canvas.width) player.x += speed;
     if (keys['ArrowUp'] && player.y - margin > 0) player.y -= speed;
@@ -238,9 +243,6 @@
       ctx.fillRect(b.x, b.y, b.w, b.h);
     }
 
-    ctx.fillStyle = cfg.visuals.bossColor;
-    ctx.fillRect(boss.x, boss.y, boss.w, boss.h);
-
     colorBatches.clear();
     for (let i = 0; i < activeEnemyCount; i++) {
       const b = enemyPool[i];
@@ -261,20 +263,46 @@
     }
 
     ctx.beginPath();
-    ctx.roundRect(
-      player.x - player.halfSprite,
-      player.y - player.halfSprite,
-      cfg.player.spriteSize,
-      cfg.player.spriteSize,
-      3.5
-    );
-    ctx.fillStyle = cfg.visuals.playerColor;
-    ctx.fill();
-    ctx.lineWidth = cfg.player.hitboxSize / 3
-    ctx.strokeStyle = cfg.visuals.playerStroke;
-    ctx.stroke();
 
+    const hoverY = Math.sin(state.frame * 0.05) * 4;
+    const hoverX = Math.sin(state.frame * 0.05) * 6;
+
+    if (bossImg && bossImg.complete && bossImg.naturalWidth > 0) {
+      const w = bossImg.naturalWidth;
+      const h = bossImg.naturalHeight;
+      const x = Math.round(boss.x + boss.w / 2 - w / 2 + hoverX);
+      const y = Math.round(boss.y + boss.h / 2 - h / 2 + hoverY);
+
+      ctx.drawImage(bossImg, x, y, w, h);
+    } else {
+      ctx.fillStyle = cfg.visuals.bossColor;
+      ctx.fillRect(boss.x, boss.y + hoverY, boss.w, boss.h);
+    }
+
+    if (playerImg && playerImg.complete && playerImg.naturalWidth > 0) {
+      const w = playerImg.naturalWidth;
+      const h = playerImg.naturalHeight;
+      const x = Math.round(player.x - w / 2);
+      const y = Math.round(player.y - h / 2);
+      ctx.drawImage(playerImg, x, y, w, h);
+    } else {
+      ctx.fillStyle = cfg.visuals.playerColor;
+      ctx.fillRect(player.x, player.y, w, h);
+    }
+
+    if (player.isFocused) {
+      ctx.fillStyle = cfg.visuals.playerStroke;
+      ctx.beginPath();
+      ctx.arc(player.x, player.y, cfg.player.hitboxSize, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.fillStyle = cfg.visuals.playerColor;
+      ctx.beginPath();
+      ctx.arc(player.x, player.y, cfg.player.hitboxSize / 1.5 - ctx.lineWidth, 0, 2 * Math.PI);
+      ctx.fill();
+    }
   }
+
+
 
   const STEP = 1000 / cfg.engine.targetFps;
   let lastTime = performance.now();
@@ -294,6 +322,8 @@
       accumulator -= STEP;
       tpsCount++;
     }
+
+
 
     draw();
     fpsCount++;

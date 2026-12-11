@@ -39,7 +39,9 @@ const WebmakuConfig = {
         playerBulletColor: 'rgb(107, 49, 49)',
         bossColor: '#ff0000',
         hpBarBg: 'rgba(255, 255, 255, 0.2)',
-        hpBarFill: '#ff4466'
+        hpBarFill: '#ff4466',
+        bossSprite: 'boss.png',
+        playerSprite: 'player.png',
     },
 
     // attack patterns

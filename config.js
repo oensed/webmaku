@@ -26,7 +26,8 @@ const WebmakuConfig = {
         maxHp: 500,
         phasesToWin: 5,
         killScore: 1000,
-        grazeScore: 10
+        grazeScore: 10,
+        name: 'bossname'
     },
 
     visuals: {

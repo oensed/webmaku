@@ -232,6 +232,10 @@
       return;
     }
 
+    ctx.font = "20px sans-serif";
+    ctx.fillStyle = "gray";
+    ctx.fillText(cfg.boss.name, 20, 50);
+
     ctx.fillStyle = cfg.visuals.hpBarBg;
     ctx.fillRect(20, 15, canvas.width - 40, 6);
     ctx.fillStyle = cfg.visuals.hpBarFill;
@@ -272,7 +276,6 @@
       const h = bossImg.naturalHeight;
       const x = Math.round(boss.x + boss.w / 2 - w / 2 + hoverX);
       const y = Math.round(boss.y + boss.h / 2 - h / 2 + hoverY);
-
       ctx.drawImage(bossImg, x, y, w, h);
     } else {
       ctx.fillStyle = cfg.visuals.bossColor;
@@ -285,9 +288,6 @@
       const x = Math.round(player.x - w / 2);
       const y = Math.round(player.y - h / 2);
       ctx.drawImage(playerImg, x, y, w, h);
-    } else {
-      ctx.fillStyle = cfg.visuals.playerColor;
-      ctx.fillRect(player.x, player.y, w, h);
     }
 
     if (player.isFocused) {

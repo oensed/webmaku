@@ -2,14 +2,17 @@
 
 A small, lightweight web engine for danmaku (bullet hell) games, written in pure JavaScript and HTML5.
 
-[![MIT License](https://img.shields.io/badge/MIT%20License-FFFFFF)](#)
+![pages-build-deployment](https://img.shields.io/github/actions/workflow/status/oensed/webmaku/pages%2Fpages-build-deployment)
+[![MIT License](https://img.shields.io/github/license/oensed/webmaku)](LICENSE)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000)](#)
 [![HTML](https://img.shields.io/badge/HTML-%23E34F26.svg?logo=html5&logoColor=white)](#)
 
-Tested on:  
+**Tested on:** [![Google Chrome](https://img.shields.io/badge/Chromium-4285F4?logo=GoogleChrome&logoColor=white)](#) [![Microsoft Edge](https://custom-icon-badges.demolab.com/badge/Microsoft%20Edge-2771D8?logo=edge-white&logoColor=white)](#)
 
-[![Google Chrome](https://img.shields.io/badge/Chromium-4285F4?logo=GoogleChrome&logoColor=white)](#)
-[![Microsoft Edge](https://custom-icon-badges.demolab.com/badge/Microsoft%20Edge-2771D8?logo=edge-white&logoColor=white)](#)
+
+
+
+
 ## Features
 
 - **Zero dependencies:** Built with vanilla JavaScript and HTML5 Canvas.
@@ -40,7 +43,7 @@ webmaku/
    ```
 
 2. **Run the project:**
-   Since there is no build step required, you can simply open `index.html` in your browser
+   Since there is no build step required, you can simply open `index.html` in your browser.
 
 ## Controls
 

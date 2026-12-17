@@ -2,6 +2,14 @@
 
 A small, lightweight web engine for danmaku (bullet hell) games, written in pure JavaScript and HTML5.
 
+[![MIT License](https://img.shields.io/badge/MIT%20License-FFFFFF)](#)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=000)](#)
+[![HTML](https://img.shields.io/badge/HTML-%23E34F26.svg?logo=html5&logoColor=white)](#)
+
+Tested on:  
+
+[![Google Chrome](https://img.shields.io/badge/Chromium-4285F4?logo=GoogleChrome&logoColor=white)](#)
+[![Microsoft Edge](https://custom-icon-badges.demolab.com/badge/Microsoft%20Edge-2771D8?logo=edge-white&logoColor=white)](#)
 ## Features
 
 - **Zero dependencies:** Built with vanilla JavaScript and HTML5 Canvas.
@@ -18,7 +26,7 @@ webmaku/
 ├── config.js     # Game settings, bullet patterns, and entity stats
 ├── player.png    # Player sprite
 ├── boss.png      # Boss sprite
-├── LICENSE       # GPL-3.0 License
+├── LICENSE       # MIT License
 └── README.md     # Project documentation
 ```
 

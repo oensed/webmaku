@@ -1,1 +1,53 @@
 # webmaku
+
+A small, lightweight web engine for danmaku (bullet hell) games, written in pure JavaScript and HTML5.
+
+## Features
+
+- **Zero dependencies:** Built with vanilla JavaScript and HTML5 Canvas.
+- **Easy configuration:** Game parameters, patterns, and entities are separated into `config.js`.
+- **Lightweight core:** Compact game loop and bullet-hell mechanics housed in `engine.js`.
+- **Ready for the web:** Runs directly in any modern browser without a build step.
+
+## Project Structure
+
+```
+webmaku/
+├── index.html    # Main entry point and canvas setup
+├── engine.js     # Core game loop, rendering, and collision logic
+├── config.js     # Game settings, bullet patterns, and entity stats
+├── player.png    # Player sprite
+├── boss.png      # Boss sprite
+├── LICENSE       # GPL-3.0 License
+└── README.md     # Project documentation
+```
+
+## Getting Started
+
+1. **Clone the repository:**
+
+   ```bash
+   git clone https://github.com/oensed/webmaku
+   cd webmaku
+   ```
+
+2. **Run the project:**
+   Since there is no build step required, you can simply open `index.html` in your browser
+
+## Controls
+
+- **Arrow Keys:** Move player
+- **Z:** Shoot
+- **Shift:** Focus mode (slow movement & visible hitbox)
+
+## Configuration
+
+You can customize gameplay behavior by editing `config.js` (e.g., player speed, hitbox size, boss health, and bullet wave patterns).
+
+## Contributing
+
+Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/oensed/webmaku/issues).
+
+## License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.

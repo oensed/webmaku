@@ -1,6 +1,6 @@
 # webmaku
 
-A small, lightweight web engine for danmaku (bullet hell) games, written in pure JavaScript and HTML5.
+**A small, lightweight web engine for danmaku (bullet hell) games, written in pure JavaScript and HTML5.**
 
 ![pages-build-deployment](https://img.shields.io/github/actions/workflow/status/oensed/webmaku/pages%2Fpages-build-deployment)
 [![MIT License](https://img.shields.io/github/license/oensed/webmaku)](LICENSE)
@@ -9,9 +9,7 @@ A small, lightweight web engine for danmaku (bullet hell) games, written in pure
 
 **Tested on:** [![Google Chrome](https://img.shields.io/badge/Chromium-4285F4?logo=GoogleChrome&logoColor=white)](#) [![Microsoft Edge](https://custom-icon-badges.demolab.com/badge/Microsoft%20Edge-2771D8?logo=edge-white&logoColor=white)](#)
 
-
-
-
+**Live Demo** - [oensed.github.io/webmaku-showcase/](https://oensed.github.io/webmaku-showcase/)
 
 ## Features
 
